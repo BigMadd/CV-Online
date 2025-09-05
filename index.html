@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luca Amodeo - Portfolio Profesional</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                  url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23666" width="1200" height="800"/><rect fill="%23888" x="0" y="0" width="200" height="800"/><rect fill="%23777" x="200" y="100" width="150" height="600"/><rect fill="%23999" x="350" y="200" width="180" height="500"/><rect fill="%23aaa" x="530" y="50" width="120" height="650"/><rect fill="%23888" x="650" y="150" width="160" height="550"/><rect fill="%23777" x="810" y="0" width="140" height="700"/><rect fill="%23999" x="950" y="100" width="250" height="600"/></svg>');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      color: white;
+      text-align: center;
+    }
+
+    /* Hamburger Menu */
+    .hamburger-menu {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      background: #ff6b47;
+      border-radius: 5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      z-index: 1000;
+    }
+
+    .hamburger-menu span {
+      width: 25px;
+      height: 3px;
+      background: white;
+      margin: 3px 0;
+      transition: 0.3s;
+    }
+
+    /* Hero Content */
+    .hero-content {
+      max-width: 800px;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      margin-bottom: 40px;
+      text-transform: uppercase;
+    }
+
+    /* Profile Picture */
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin: 40px auto 0;
+      border: 5px solid white;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .profile-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Navigation Menu */
+    .nav-menu {
+      position: fixed;
+      top: 0;
+      right: -300px;
+      width: 300px;
+      height: 100vh;
+      background: rgba(0,0,0,0.9);
+      transition: right 0.3s ease;
+      z-index: 999;
+      padding-top: 80px;
+    }
+
+    .nav-menu.active {
+      right: 0;
+    }
+
+    .nav-menu ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .nav-menu ul li {
+      padding: 20px;
+      border-bottom: 1px solid #333;
+    }
+
+    .nav-menu ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .nav-menu ul li a:hover {
+      color: #ff6b47;
+    }
+
+    /* Datos Personales Section */
+    .personal-data {
+      background: #f8f8f8;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      color: #666;
+      font-weight: 300;
+      margin-bottom: 30px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .personal-info {
+      max-width: 800px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .info-card {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .info-card h3 {
+      color: #ff6b47;
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .info-card p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* Datos Profesionales Section */
+    .professional-data {
+      background: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .experience-timeline {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .timeline-item {
+      background: #f8f8f8;
+      padding: 30px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      border-left: 5px solid #ff6b47;
+      text-align: left;
+    }
+
+    .timeline-item h4 {
+      color: #333;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .timeline-item .company {
+      color: #ff6b47;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .timeline-item .date {
+      color: #999;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+    }
+
+    .timeline-item p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* Habilidades Section */
+    .skills-section {
+      background: #f8f8f8;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .skills-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+    }
+
+    .skill-category {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .skill-category h3 {
+      color: #ff6b47;
+      font-size: 1.5rem;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .skill-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .skill-name {
+      color: #333;
+      font-weight: 500;
+    }
+
+    .skill-level {
+      color: #ff6b47;
+      font-weight: bold;
+    }
+
+    /* Habilidades Adicionales */
+        .additional-skills {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .additional-skill-category {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        .additional-skill-category h3 {
+            color: #ff6b47;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .additional-skill-category ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .additional-skill-category ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .additional-skill-category ul li:before {
+            content: "▶";
+            color: #ff6b47;
+            position: absolute;
+            left: 0;
+            font-size: 0.8rem;
+        }
+
+        .additional-skill-category ul li:last-child {
+            border-bottom: none;
+        }
+
+        .soft-skills-text {
+            color: #555;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+    /* Portfolio Section */
+    .portfolio-section {
+      background: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .portfolio-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+    }
+
+    .portfolio-item {
+      background: #f8f8f8;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-10px);
+    }
+
+    .portfolio-image {
+      width: 100%;
+      height: 250px;
+      background: linear-gradient(45deg, #ff6b47, #ff8c69);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .portfolio-content {
+      padding: 30px;
+    }
+
+    .portfolio-item h4 {
+      color: #333;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+    }
+
+    .portfolio-item p {
+      color: #666;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .portfolio-links {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .portfolio-link {
+      background: #ff6b47;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    .portfolio-link:hover {
+      background: #e55a3c;
+    }
+
+    .portfolio-link.secondary {
+      background: #666;
+    }
+
+    .portfolio-link.secondary:hover {
+      background: #555;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      background: #f8f8f8;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .contact-info {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-item {
+      background: white;
+      padding: 30px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .contact-item h4 {
+      color: #ff6b47;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-item a {
+      color: #666;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+
+    .contact-item a:hover {
+      color: #ff6b47;
+    }
+
+    .orange-line {
+      width: 100px;
+      height: 3px;
+      background: #ff6b47;
+      margin: 40px auto;
+    }
+
+    .signature {
+      font-family: 'Brush Script MT', cursive;
+      font-size: 2.5rem;
+      color: #666;
+      margin: 40px 0;
+    }
+
+    /* Perfil Profesional Section */
+    .professional-profile {
+      background: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .profile-container {
+      max-width: 900px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      color: #555;
+      line-height: 1.8;
+      text-align: justify;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px;
+      background: #333;
+      color: white;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+        letter-spacing: 4px;
+      }
+      
+      .hero-subtitle {
+        font-size: 1rem;
+      }
+      
+      .profile-pic {
+        width: 120px;
+        height: 120px;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .personal-info {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-container {
+        grid-template-columns: 1fr;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero" id="inicio">
+    <!-- Hamburger Menu -->
+    <div class="hamburger-menu" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="nav-menu" id="navMenu">
+      <ul>
+        <li><a href="#inicio" onclick="toggleMenu()">Inicio</a></li>
+        <li><a href="#datos-personales" onclick="toggleMenu()">Datos Personales</a></li>
+        <li><a href="#perfil" onclick="toggleMenu()">Perfil Profesional</a></li>
+        <li><a href="#datos-profesionales" onclick="toggleMenu()">Experiencia</a></li>
+        <li><a href="#habilidades" onclick="toggleMenu()">Habilidades</a></li>
+        <li><a href="#portfolio" onclick="toggleMenu()">Portfolio</a></li>
+        <li><a href="#contacto" onclick="toggleMenu()">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-content">
+      <h1>Luca Amodeo</h1>
+      <p class="hero-subtitle">ESTUDIANTE DE PROGRAMACIÓN</p>
+      
+      <div class="profile-pic">
+        <img src="yo.jpg" alt="Luca Santiago Amodeo - Foto de Perfil">
+      </div>
+    </div>
+  </section>
+
+  <!-- Datos Personales Section -->
+  <section class="personal-data" id="datos-personales">
+    <h2 class="section-title">DATOS PERSONALES</h2>
+    
+    <div class="personal-info">
+      <div class="info-card">
+        <h3>Información Personal</h3>
+        <p><strong>Nombre:</strong> Luca Santiago Amodeo</p>
+        <p><strong>Edad:</strong> 19 años</p>
+        <p><strong>Ubicación:</strong> Ciudad Autónoma de Buenos Aires, Paternal.</p>
+        <p><strong>Nacionalidad:</strong> Argentina</p>
+      </div>
+      
+      <div class="info-card">
+        <h3>Educación</h3>
+        <p><strong>Universidad:</strong> Escuela Técnica N° 35 - Ing. Eduardo Latzina</p>
+        <p><strong>Carrera:</strong> Computación</p>
+        <p><strong>Estado:</strong> Último año (2025)</p>
+      </div>
+      
+      <div class="info-card">
+        <h3>Idiomas</h3>
+        <p><strong>Español:</strong> Nativo</p>
+        <p><strong>Inglés:</strong> Intermedio (B2)</p>
+        <p><strong>Italiano:</strong> Básico (A1)</p>
+      </div>
+    </div>
+
+    <div class="signature">L. Amodeo</div>
+    <div class="orange-line"></div>
+  </section>
+
+  <!-- Perfil Profesional Section -->
+  <section class="professional-profile" id="perfil">
+    <h2 class="section-title">PERFIL PROFESIONAL</h2>
+    <div class="profile-container">
+      <p>
+        Estoy capacitado en el desarrollo de software, con experiencia en apartados como la creación de
+        aplicaciones web, juegos y distintos lenguajes específicos. Puedo analizar problemas complejos y
+        ofrecer soluciones eficientes a través de la programación.
+      </p>
+      <p>
+        Me especializo en el desarrollo de aplicaciones robustas y escalables. Trabajo de manera colaborativa,
+        gestionando proyectos con metodologías ágiles.
+      </p>
+      <p>
+        Mi enfoque está en la mejora continua y en el desarrollo de soluciones innovadoras, asegurando
+        siempre un código limpio y bien estructurado.
+      </p>
+    </div>
+    <div class="orange-line"></div>
+  </section>
+
+  <!-- Habilidades Técnicas -->
+        <div class="skills-container">
+            <div class="skill-category">
+                <h3>Frontend</h3>
+                <div class="skill-item">
+                    <span class="skill-name">HTML & CSS</span>
+                    <span class="skill-level">Avanzado</span>
+                </div>
+                
+                <div class="skill-item">
+                    <span class="skill-name">JavaScript</span>
+                    <span class="skill-level">Intermedio</span>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">React</span>
+                    <span class="skill-level">Intermedio</span>
+                </div>
+                
+               
+            </div>
+
+            <div class="skill-category">
+                <h3>Backend</h3>
+                <div class="skill-item">
+                    <span class="skill-name">MYSQL</span>
+                    <span class="skill-level">Avanzado</span>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">C++</span>
+                    <span class="skill-level">Avanzado</span>
+                </div>
+                 <div class="skill-item">
+                    <span class="skill-name">Java</span>
+                    <span class="skill-level">Intermedio</span>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">Python</span>
+                    <span class="skill-level">Básico</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>Herramientas & Otros</h3>
+                <div class="skill-item">
+                    <span class="skill-name">Git & GitHub</span>
+                    <span class="skill-level">Avanzado</span>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">Dev C++</span>
+                    <span class="skill-level">Avanzado</span>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">Visual Studio Code</span>
+                    <span class="skill-level">Avanzado</span>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <!-- Habilidades Adicionales -->
+        <div class="additional-skills">
+            <div class="additional-skill-category">
+                <h3>Habilidades Técnicas</h3>
+                <ul>
+                    <li>Desarrollo de aplicaciones web</li>
+                    <li>Gestión de bases de datos</li>
+                    <li>Control de versiones con Git y GitHub</li>
+                    <li>Desarrollo de soluciones escalables y optimización de código</li>
+                    <li>Diseño e implementación de algoritmos eficientes</li>
+                </ul>
+            </div>
+
+            <div class="additional-skill-category">
+                <h3>Habilidades Blandas</h3>
+                <div class="soft-skills-text">
+                    <p><strong>Liderazgo y Gestión de Equipos:</strong> Capacidad para guiar y motivar equipos multidisciplinarios, fomentar la colaboración y alcanzar objetivos comunes.</p>
+                    <p><strong>Comunicación Eficaz:</strong> Capacidad para transmitir ideas de manera clara y persuasiva, tanto de forma escrita como verbal, adaptándome al público y contexto.</p>
+                    <p><strong>Flexibilidad y Adaptabilidad:</strong> Capacidad para ajustarme rápidamente a cambios y nuevas circunstancias sin perder la eficacia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+
+  <!-- Portfolio Section -->
+  <section class="portfolio-section" id="portfolio">
+    <h2 class="section-title">PORTFOLIO - TRABAJOS DESTACADOS</h2>
+    
+    <div class="portfolio-grid">
+      <div class="portfolio-item">
+        <div class="portfolio-image">BomberPostal</div>
+        <div class="portfolio-content">
+          <h4>Juego basado en BomberMan</h4>
+          <p>Este fue un videojuego que desarrollé en Java junto a 4 compañeros para un proyecto de quinto año. </p>
+          <div class="portfolio-links">
+            <a href="https://github.com/BigMadd/BomberPostal-Final" target="_blank" class="portfolio-link">Ver Código</a>
+            <a href="https://ecommerce-demo.netlify.app" target="_blank" class="portfolio-link secondary">Ver Demo</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="portfolio-item">
+        <div class="portfolio-image">Prototipo en REACT</div>
+        <div class="portfolio-content">
+          <h4>Aplicación WEB</h4>
+          <p>Proyecto similar a Twitter que se asignó en cuarto año utilizando REACT.</p>
+          <div class="portfolio-links">
+            <a href="https://github.com/BigMadd/SitioWebREACT-Prototipo" target="_blank" class="portfolio-link">Ver Código</a>
+            <a href="https://taskmanager-pro.herokuapp.com" target="_blank" class="portfolio-link secondary">Ver Demo</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="portfolio-item">
+        <div class="portfolio-image">Galaga-Invaders</div>
+        <div class="portfolio-content">
+          <h4>Juego basado en el Gálaga</h4>
+          <p>Este fue un videojuego de Java el cual realizamos básandonos en el videojuego retro Gálaga para un proyecto de quinto año.</p>
+          <div class="portfolio-links">
+            <a href="https://github.com/BigMadd/Galaga-Invaders" target="_blank" class="portfolio-link">Ver Código</a>
+            <a href="https://globalweather-app.vercel.app" target="_blank" class="portfolio-link secondary">Ver Demo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section" id="contacto">
+    <h2 class="section-title">CONTACTO PROFESIONAL</h2>
+    
+    <div class="contact-info">
+      <div class="contact-item">
+        <h4>Email Profesional</h4>
+        <a href="mailto:theamator132@gmail.com">theamator132@gmail.com</a>
+      </div>
+      
+      <div class="contact-item">
+        <h4>LinkedIn</h4>
+        <a href="https://www.linkedin.com/in/amodeoluca/" target="_blank">linkedin.com/in/amodeoluca</a>
+      </div>
+      
+      <div class="contact-item">
+        <h4>GitHub</h4>
+        <a href="https://github.com/BigMadd" target="_blank">github.com/lucaamodeo</a>
+      </div>
+    
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 - Luca Santiago Amodeo | Estudiante de E.T N°35 </p>
+  </footer>
+
+  <script>
+    // Toggle hamburger menu
+    function toggleMenu() {
+      const navMenu = document.getElementById('navMenu');
+      navMenu.classList.toggle('active');
+    }
+
+    // Close menu when clicking outside
+    document.addEventListener('click', function(event) {
+      const navMenu = document.getElementById('navMenu');
+      const hamburger = document.querySelector('.hamburger-menu');
+      
+      if (!navMenu.contains(event.target) && !hamburger.contains(event.target)) {
+        navMenu.classList.remove('active');
+      }
+    });
+
+    // Smooth scroll for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetSection = document.querySelector(targetId);
+        if (targetSection) {
+          targetSection.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Highlight active navigation item on scroll
+    window.addEventListener('scroll', function() {
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-menu a[href^="#"]');
+      
+      let currentSection = '';
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (window.pageYOffset >= sectionTop) {
+          currentSection = section.getAttribute('id');
+        }
+      });
+      
+      navLinks.forEach(link => {
+        link.style.color = 'white';
+        if (link.getAttribute('href') === `#${currentSection}`) {
+          link.style.color = '#ff6b47';
+        }
+      });
+    });
+
+    window.onload = () => {
+      console.log("Portfolio Profesional cargado correctamente ✅");
+    };
+  </script>
+</body>
+</html>
